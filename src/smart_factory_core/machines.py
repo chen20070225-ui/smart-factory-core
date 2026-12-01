@@ -49,8 +49,6 @@ class Machine:
             self.current_job.status = "done"
             self.current_job = None
 
-
-
     def process(self, job: Job) -> None:
         if self.status != "running":
             raise MachineDownError(
