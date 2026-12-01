@@ -14,7 +14,9 @@ def main() -> None:
         datefmt="%H:%M:%S",
     )
 
-    asm = Machine(machine_id="ASM-01", processor=AssemblyProcessor(station_type="螺絲鎖附"))
+    asm = Machine(
+        machine_id="ASM-01", processor=AssemblyProcessor(station_type="螺絲鎖附")
+    )
     abc = Machine(machine_id="AAA-01", processor=PaintProcessor(color="blue"))
 
     job1 = Job("A01", 3)

@@ -6,6 +6,7 @@ from smart_factory_core.models import Job
 
 logger = logging.getLogger(__name__)
 
+
 class Factory:
     def __init__(self) -> None:
         self.machines: dict[str, Machine] = {}
@@ -15,7 +16,7 @@ class Factory:
         if machine.machine_id in self.machines:
             raise ValueError(f"機器編號重複：{machine.machine_id}")
         self.machines[machine.machine_id] = machine
-        logger.info("加入機器%s",machine.machine_id)
+        logger.info("加入機器%s", machine.machine_id)
 
     def submit(self, job: Job) -> None:
         self.queue.append(job)

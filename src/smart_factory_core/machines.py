@@ -6,13 +6,14 @@ from smart_factory_core.models import Job
 
 logger = logging.getLogger(__name__)
 
+
 @dataclass
 class AssemblyProcessor:
     station_type: str
     task_name = "裝貨作業"
 
     def process(self, machine_id: str, job: str) -> None:
-      logger.info("%s(%s站)正在組裝%s",machine_id,self.station_type,job)
+        logger.info("%s(%s站)正在組裝%s", machine_id, self.station_type, job)
 
 
 @dataclass
@@ -21,7 +22,8 @@ class PaintProcessor:
     task_name = "噴漆作業"
 
     def process(self, machine_id: str, job: str) -> None:
-       logger.info("%s正在以%s為%s噴漆",machine_id,self.color,job)
+        logger.info("%s正在以%s為%s噴漆", machine_id, self.color, job)
+
 
 @dataclass
 class Machine:
@@ -32,22 +34,11 @@ class Machine:
 
     def start(self) -> None:
         self.status = "running"
-        logger.info("%s已開機",self.machine_id)
+        logger.info("%s已開機", self.machine_id)
 
     def stop(self) -> None:
         self.status = "stopped"
-        logger.info("%s已關機",self.machine_id)
-
-
-    @property
-    def is_idle(self) -> bool:
-        return self.status == "running" and self.current_job is None
-
-    def finish(self) -> None:
-        if self.current_job is not None:
-            self.current_job.status = "done"
-            self.current_job = None
-    
+        logger.info("%s已關機", self.machine_id)
 
     @property
     def is_idle(self) -> bool:
@@ -57,6 +48,8 @@ class Machine:
         if self.current_job is not None:
             self.current_job.status = "done"
             self.current_job = None
+
+
 
     def process(self, job: Job) -> None:
         if self.status != "running":
